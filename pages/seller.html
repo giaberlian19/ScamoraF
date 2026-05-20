@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../style.css?v=2">
+  <title>Scamora | Profil Penjual</title>
+</head>
+
+<body class="page-seller loading">
+  <div id="pageLoader" class="page-loader">
+    <div class="loader-shell">
+      <div class="loader-circle"></div>
+      <div class="loader-line"></div>
+      <div class="loader-text">Memuat Scamora...</div>
+    </div>
+  </div>
+  <header class="site-header fixed-top pt-3 pb-3">
+    <nav class="container navbar navbar-expand-lg navbar-light bg-white rounded-pill px-4 shadow-sm"
+      style="padding-top: 0.5rem; padding-bottom: 0.5rem;">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="../index.html" style="color: #0f172a;">
+        <i class="bi bi-shield-check text-primary fs-3"></i>
+        <span class="fs-4">Scamora</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+        aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav align-items-center mx-auto mb-2 mb-lg-0 gap-3">
+          <li class="nav-item"><a class="nav-link fw-semibold" href="../index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="products.html">Produk</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="about.html">Tentang Kami</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="blog.html">Blog</a></li>
+        </ul>
+
+        <div class="d-flex flex-column flex-lg-row align-items-center gap-3 ms-auto mt-3 mt-lg-0">
+          <form class="position-relative" action="search.html" method="GET">
+            <input class="form-control rounded-pill ps-3 pe-5 border text-secondary bg-transparent"
+              style="min-width: 250px; font-size: 0.85rem; padding-top: 0.55rem; padding-bottom: 0.55rem; border-color: #cbd5e1 !important;"
+              type="search" placeholder="Cari Pakaian Preloved" aria-label="Search" name="q">
+            <button class="btn position-absolute top-50 end-0 translate-middle-y text-muted border-0 bg-transparent"
+              type="submit">
+              <i class="bi bi-search"></i>
+            </button>
+          </form>
+          <div class="position-relative d-flex gap-2">
+            <button class="btn btn-outline-danger position-relative rounded-pill px-3 py-2 d-flex align-items-center gap-2"
+              data-bs-toggle="offcanvas" data-bs-target="#savedOffcanvas" aria-controls="savedOffcanvas"
+              style="font-size: 0.9rem;">
+              <i class="bi bi-heart fs-5"></i>
+              <span class="d-none d-sm-inline fw-semibold">Disimpan</span>
+              <span id="savedBadge" class="badge bg-danger rounded-pill position-absolute d-none"
+                style="top: -6px; right: -6px; font-size: 0.65rem; padding: 0.25em 0.5em; border: 2px solid #fff;"></span>
+            </button>
+            <button class="btn btn-outline-primary position-relative rounded-pill px-3 py-2 d-flex align-items-center gap-2"
+              data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas"
+              style="font-size: 0.9rem;">
+              <i class="bi bi-bag-check fs-5"></i>
+              <span class="d-none d-sm-inline fw-semibold">Keranjang</span>
+              <span id="cartBadge" class="badge bg-danger rounded-pill position-absolute d-none"
+                style="top: -6px; right: -6px; font-size: 0.65rem; padding: 0.25em 0.5em; border: 2px solid #fff;"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="py-5" style="margin-top: 85px;">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-sm p-4 text-center">
+            <div class="seller-profile-avatar mx-auto mb-3">S</div>
+            <h1 id="sellerProfileName" class="h4 fw-semibold"></h1>
+            <p id="sellerProfileMeta" class="text-muted mb-4"></p>
+            <div class="trust-gauge mx-auto mb-4" role="img" aria-label="Trust gauge">
+              <div id="gaugeValue" class="gauge-value"></div>
+              <div class="gauge-label text-uppercase small text-muted">AI Trust Score</div>
+            </div>
+            <span id="sellerGaugeBadge" class="badge rounded-pill py-2 px-3"></span>
+            <div class="mt-4 text-start">
+              <span id="sellerQualityBadge" class="badge rounded-pill py-2 px-3"></span>
+              <p id="sellerQualitySummary" class="small text-muted mt-2"></p>
+              <ul id="sellerQualityList" class="small text-muted ps-3 mb-0"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="row g-4">
+            <div class="col-sm-6">
+              <div class="card border-0 shadow-sm p-4">
+                <h2 class="h6 text-muted">Rating</h2>
+                <p id="sellerRating" class="h4 fw-semibold mb-1"></p>
+                <p class="text-secondary small">Nilai rata-rata berdasarkan ulasan pembeli.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="card border-0 shadow-sm p-4">
+                <h2 class="h6 text-muted">Riwayat Transaksi</h2>
+                <p id="sellerHistory" class="h4 fw-semibold mb-1"></p>
+                <p class="text-secondary small">Reputasi dan volume penjualan.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="card border-0 shadow-sm p-4">
+                <h2 class="h6 text-muted">Pola Harga</h2>
+                <p id="sellerPricing" class="h4 fw-semibold mb-1"></p>
+                <p class="text-secondary small">Keteraturan harga dan kesesuaian pasar.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="card border-0 shadow-sm p-4">
+                <h2 class="h6 text-muted">Aktivitas Akun</h2>
+                <p id="sellerActivity" class="h4 fw-semibold mb-1"></p>
+                <p class="text-secondary small">Kecepatan respons dan keterlibatan.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <p class="text-primary mb-1">Produk Penjual</p>
+            <h2 class="h4 fw-semibold mb-0">Katalog unggulan</h2>
+          </div>
+          <a class="text-primary small" href="products.html">Lihat semua produk</a>
+        </div>
+        <div id="sellerProducts" class="row g-4"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+
+      <!-- Baris atas: brand + kolom link -->
+      <div class="footer-top row g-5 py-5">
+
+        <!-- Kolom 1: Brand -->
+        <div class="col-lg-4">
+          <a href="/index.html" class="footer-brand">Scamora</a>
+          <p class="footer-tagline mt-3">Marketplace fashion preloved pertama dengan AI Trust Analysis. Belanja aman,
+            tanpa khawatir scam.</p>
+          <div class="footer-socials mt-4 d-flex gap-3">
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+            <a href="#" class="social-btn" aria-label="Twitter / X"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          </div>
+        </div>
+
+        <!-- Kolom 2: Navigasi -->
+        <div class="col-6 col-lg-2">
+          <h6 class="footer-heading">Navigasi</h6>
+          <ul class="footer-links">
+            <li><a href="/index.html">Beranda</a></li>
+            <li><a href="/pages/products.html">Produk</a></li>
+            <li><a href="/pages/about.html">Tentang Kami</a></li>
+            <li><a href="/index.html#blog">Blog</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3: Bantuan -->
+        <div class="col-6 col-lg-2">
+          <h6 class="footer-heading">Bantuan</h6>
+          <ul class="footer-links">
+            <li><a href="#">Cara Kerja AI</a></li>
+            <li><a href="#">Pusat Bantuan</a></li>
+            <li><a href="#">Kebijakan Privasi</a></li>
+            <li><a href="#">Syarat & Ketentuan</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 4: Newsletter -->
+        <div class="col-lg-4">
+          <h6 class="footer-heading">Newsletter</h6>
+          <p class="footer-tagline">Dapatkan info koleksi terbaru dan tips belanja aman langsung di inbox kamu.</p>
+          <form class="footer-newsletter mt-3" onsubmit="return false">
+            <div class="input-group">
+              <input type="email" class="form-control" placeholder="Email kamu...">
+              <button class="btn btn-primary px-3" type="submit">Langganan</button>
+            </div>
+          </form>
+          <p class="footer-note mt-2"><i class="bi bi-shield-check me-1"></i>Tidak ada spam. Bisa berhenti kapan saja.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Divider -->
+      <div class="footer-divider"></div>
+
+      <!-- Baris bawah: copyright + badge -->
+      <div class="footer-bottom py-4 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+        <p class="mb-0">© 2026 Scamora. Marketplace Preloved Aman.</p>
+        <div class="d-flex align-items-center gap-2">
+          <span class="footer-badge"><i class="bi bi-cpu me-1"></i>AI Trust Engine</span>
+          <span class="footer-badge"><i class="bi bi-shield-lock me-1"></i>Transaksi Aman</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script type="module" src="../main.js"></script>
+</body>
+
+</html>

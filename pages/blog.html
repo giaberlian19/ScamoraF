@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../style.css?v=4">
+  <title>Blog | Scamora</title>
+</head>
+
+<body class="page-blog loading">
+  <!-- Page Loader -->
+  <div id="pageLoader" class="page-loader">
+    <div class="loader-shell">
+      <div class="loader-circle"></div>
+      <div class="loader-line"></div>
+      <div class="loader-text">Memuat Blog...</div>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="site-header fixed-top pt-3 pb-3" style="z-index: 9999; pointer-events: auto;">
+    <nav class="container navbar navbar-expand-lg navbar-light bg-white rounded-pill px-4 shadow-sm"
+      style="padding-top: 0.5rem; padding-bottom: 0.5rem; transition: all 0.3s ease;">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="../index.html" style="color: #0f172a;">
+        <i class="bi bi-shield-check text-primary fs-3"></i>
+        <span class="fs-4">Scamora</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+        aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav align-items-center mx-auto mb-2 mb-lg-0 gap-3">
+          <li class="nav-item"><a class="nav-link fw-semibold" href="../index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="products.html">Produk</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="about.html">Tentang Kami</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold active text-primary border-bottom border-primary border-2" href="blog.html" style="padding-bottom: 0.3rem;">Blog</a></li>
+        </ul>
+
+        <div class="d-flex flex-column flex-lg-row align-items-center gap-3 ms-auto mt-3 mt-lg-0">
+          <form class="position-relative" action="search.html" method="GET">
+            <input class="form-control rounded-pill ps-3 pe-5 border text-secondary bg-transparent"
+              style="min-width: 250px; font-size: 0.85rem; padding-top: 0.55rem; padding-bottom: 0.55rem; border-color: #cbd5e1 !important;"
+              type="search" placeholder="Cari Artikel" aria-label="Search" name="q">
+            <button class="btn position-absolute top-50 end-0 translate-middle-y text-muted border-0 bg-transparent"
+              type="submit">
+              <i class="bi bi-search"></i>
+            </button>
+          </form>
+          <div class="position-relative d-flex gap-2">
+            <button class="btn btn-outline-danger position-relative rounded-pill px-3 py-2 d-flex align-items-center gap-2"
+              data-bs-toggle="offcanvas" data-bs-target="#savedOffcanvas" aria-controls="savedOffcanvas"
+              style="font-size: 0.9rem;">
+              <i class="bi bi-heart fs-5"></i>
+              <span class="d-none d-sm-inline fw-semibold">Disimpan</span>
+              <span id="savedBadge" class="badge bg-danger rounded-pill position-absolute d-none"
+                style="top: -6px; right: -6px; font-size: 0.65rem; padding: 0.25em 0.5em; border: 2px solid #fff;"></span>
+            </button>
+            <button class="btn btn-outline-primary position-relative rounded-pill px-3 py-2 d-flex align-items-center gap-2"
+              data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas"
+              style="font-size: 0.9rem;">
+              <i class="bi bi-bag-check fs-5"></i>
+              <span class="d-none d-sm-inline fw-semibold">Keranjang</span>
+              <span id="cartBadge" class="badge bg-danger rounded-pill position-absolute d-none"
+                style="top: -6px; right: -6px; font-size: 0.65rem; padding: 0.25em 0.5em; border: 2px solid #fff;"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="blog-hero text-center text-md-start">
+      <div class="floating-element float-1"></div>
+      <div class="floating-element float-2"></div>
+      
+      <div class="container blog-hero-content">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center">
+            <span class="badge bg-info text-dark rounded-pill px-3 py-2 mb-4 fw-semibold" style="animation: fade-up 1s ease 0.2s forwards; opacity: 0; transform: translateY(20px);">Wawasan & Pembaruan</span>
+            <h1 class="blog-hero-title mb-4">Blog Scamora</h1>
+            <p class="blog-hero-subtitle">Temukan tips belanja aman, wawasan tren fashion preloved terbaru, dan pembaruan sistem AI Trust Analysis kami.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Article -->
+    <section class="container mb-5">
+      <div class="featured-article position-relative">
+        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=2071&auto=format&fit=crop" alt="Featured Article" class="featured-article-img">
+        <div class="featured-article-content">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <span class="blog-category-badge">AI Technology</span>
+            <span class="text-white-50 small"><i class="bi bi-clock me-1"></i> 5 Min Read</span>
+          </div>
+          <h2 class="display-6 fw-bold mb-3" style="text-shadow: 0 4px 10px rgba(0,0,0,0.5);">Masa Depan Belanja Preloved: Bagaimana AI Mendeteksi Penipuan Secara Real-Time</h2>
+          <p class="lead text-white-75 mb-4 d-none d-md-block" style="text-shadow: 0 2px 5px rgba(0,0,0,0.5);">Kami membedah cara kerja AI Trust Engine Scamora dalam mengamankan setiap transaksi preloved yang Anda lakukan. Dari analisis pola harga hingga riwayat perilaku penjual.</p>
+          <a href="#" class="btn btn-info rounded-pill px-4 py-2 fw-semibold shadow">Baca Artikel <i class="bi bi-arrow-right ms-2"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog List -->
+    <section class="container py-5">
+      <div class="d-flex justify-content-between align-items-end mb-5 reveal-on-scroll">
+        <div>
+          <h3 class="fw-bold mb-1" style="color: #0f172a;">Artikel Terbaru</h3>
+          <p class="text-muted">Koleksi artikel pilihan untuk Anda</p>
+        </div>
+        <div class="dropdown d-none d-md-block">
+          <button class="btn btn-outline-secondary dropdown-toggle text-dark border-secondary rounded-pill px-4" type="button" data-bs-toggle="dropdown">
+            Semua Kategori
+          </button>
+          <ul class="dropdown-menu shadow-lg border-secondary">
+            <li><a class="dropdown-item" href="#">Tips Fashion</a></li>
+            <li><a class="dropdown-item" href="#">Keamanan & Scam</a></li>
+            <li><a class="dropdown-item" href="#">Pembaruan Scamora</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-md-6 col-lg-4 reveal-on-scroll stagger-1">
+          <article class="blog-card shadow-lg">
+            <div class="blog-card-img-wrapper">
+              <span class="position-absolute top-0 end-0 m-3 blog-category-badge z-3" style="background: rgba(15, 23, 42, 0.8);">Tips Fashion</span>
+              <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=2070&auto=format&fit=crop" alt="Blog Image" class="blog-card-img">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span><i class="bi bi-calendar3 me-1"></i> 18 Mei 2026</span>
+                <span>•</span>
+                <span>Oleh Sarah</span>
+              </div>
+              <h3 class="blog-card-title"><a href="#" class="text-decoration-none text-reset stretched-link">7 Cara Mix & Match Pakaian Preloved Agar Terlihat Seperti Baru</a></h3>
+              <p class="blog-card-excerpt">Pakaian preloved bisa terlihat seperti koleksi desainer jika Anda tahu cara memadukannya. Berikut 7 tips rahasia dari stylist kami.</p>
+              <div class="blog-card-footer mt-auto">
+                <span class="read-more-btn">Baca <i class="bi bi-arrow-right"></i></span>
+                <span class="text-muted small"><i class="bi bi-eye"></i> 1.2k</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-6 col-lg-4 reveal-on-scroll stagger-2">
+          <article class="blog-card shadow-lg">
+            <div class="blog-card-img-wrapper">
+              <span class="position-absolute top-0 end-0 m-3 blog-category-badge z-3" style="background: rgba(15, 23, 42, 0.8); color: #f87171; border-color: rgba(248, 113, 113, 0.3);">Keamanan</span>
+              <img src="https://images.unsplash.com/photo-1614064641936-38998970c926?q=80&w=2070&auto=format&fit=crop" alt="Blog Image" class="blog-card-img">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span><i class="bi bi-calendar3 me-1"></i> 15 Mei 2026</span>
+                <span>•</span>
+                <span>Oleh Tim Scamora</span>
+              </div>
+              <h3 class="blog-card-title"><a href="#" class="text-decoration-none text-reset stretched-link">Red Flags: 5 Tanda Penjual Online yang Harus Anda Waspadai</a></h3>
+              <p class="blog-card-excerpt">Sebelum menekan tombol checkout, pastikan Anda tidak melihat 5 tanda peringatan ini di profil penjual. Kenali ciri-ciri toko palsu.</p>
+              <div class="blog-card-footer mt-auto">
+                <span class="read-more-btn">Baca <i class="bi bi-arrow-right"></i></span>
+                <span class="text-muted small"><i class="bi bi-eye"></i> 3.4k</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-md-6 col-lg-4 reveal-on-scroll stagger-3">
+          <article class="blog-card shadow-lg">
+            <div class="blog-card-img-wrapper">
+              <span class="position-absolute top-0 end-0 m-3 blog-category-badge z-3" style="background: rgba(15, 23, 42, 0.8);">Gaya Hidup</span>
+              <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop" alt="Blog Image" class="blog-card-img">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span><i class="bi bi-calendar3 me-1"></i> 10 Mei 2026</span>
+                <span>•</span>
+                <span>Oleh Budi</span>
+              </div>
+              <h3 class="blog-card-title"><a href="#" class="text-decoration-none text-reset stretched-link">Mengapa Thrifting Bukan Sekadar Tren, Melainkan Kebutuhan Ekologis</a></h3>
+              <p class="blog-card-excerpt">Dampak fast fashion terhadap lingkungan semakin mengkhawatirkan. Temukan bagaimana kebiasaan thrifting dapat membantu bumi kita.</p>
+              <div class="blog-card-footer mt-auto">
+                <span class="read-more-btn">Baca <i class="bi bi-arrow-right"></i></span>
+                <span class="text-muted small"><i class="bi bi-eye"></i> 890</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-md-6 col-lg-4 reveal-on-scroll stagger-1">
+          <article class="blog-card shadow-lg">
+            <div class="blog-card-img-wrapper">
+              <span class="position-absolute top-0 end-0 m-3 blog-category-badge z-3" style="background: rgba(15, 23, 42, 0.8);">Pembaruan</span>
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop" alt="Blog Image" class="blog-card-img">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span><i class="bi bi-calendar3 me-1"></i> 5 Mei 2026</span>
+                <span>•</span>
+                <span>Oleh Dev Team</span>
+              </div>
+              <h3 class="blog-card-title"><a href="#" class="text-decoration-none text-reset stretched-link">Pembaruan Scamora v2.0: Desain Baru, Lebih Cepat, Lebih Aman</a></h3>
+              <p class="blog-card-excerpt">Kami baru saja merilis pembaruan antarmuka Scamora untuk mempermudah Anda menjelajahi dan memverifikasi barang preloved dengan mulus.</p>
+              <div class="blog-card-footer mt-auto">
+                <span class="read-more-btn">Baca <i class="bi bi-arrow-right"></i></span>
+                <span class="text-muted small"><i class="bi bi-eye"></i> 4.1k</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-md-6 col-lg-4 reveal-on-scroll stagger-2">
+          <article class="blog-card shadow-lg">
+            <div class="blog-card-img-wrapper">
+              <span class="position-absolute top-0 end-0 m-3 blog-category-badge z-3" style="background: rgba(15, 23, 42, 0.8);">Tips Seller</span>
+              <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=2070&auto=format&fit=crop" alt="Blog Image" class="blog-card-img">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span><i class="bi bi-calendar3 me-1"></i> 2 Mei 2026</span>
+                <span>•</span>
+                <span>Oleh Anita</span>
+              </div>
+              <h3 class="blog-card-title"><a href="#" class="text-decoration-none text-reset stretched-link">Panduan Mendapatkan Badge 'Trusted' di Scamora</a></h3>
+              <p class="blog-card-excerpt">Ingin penjualan Anda meningkat? Pelajari metrik apa saja yang dievaluasi oleh sistem AI kami untuk memberikan badge hijau pada toko Anda.</p>
+              <div class="blog-card-footer mt-auto">
+                <span class="read-more-btn">Baca <i class="bi bi-arrow-right"></i></span>
+                <span class="text-muted small"><i class="bi bi-eye"></i> 2.2k</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-md-6 col-lg-4 reveal-on-scroll stagger-3">
+          <article class="blog-card shadow-lg">
+            <div class="blog-card-img-wrapper">
+              <span class="position-absolute top-0 end-0 m-3 blog-category-badge z-3" style="background: rgba(15, 23, 42, 0.8);">Tips Fashion</span>
+              <img src="https://images.unsplash.com/photo-1434389678369-18228b68a38f?q=80&w=2070&auto=format&fit=crop" alt="Blog Image" class="blog-card-img">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span><i class="bi bi-calendar3 me-1"></i> 28 Apr 2026</span>
+                <span>•</span>
+                <span>Oleh Sarah</span>
+              </div>
+              <h3 class="blog-card-title"><a href="#" class="text-decoration-none text-reset stretched-link">Cara Mengetahui Tas Branded Asli vs Palsu Lewat Foto</a></h3>
+              <p class="blog-card-excerpt">Jangan mudah tertipu! Berikut adalah panduan cepat melihat detail jahitan, logo, dan material dari foto produk tas branded preloved.</p>
+              <div class="blog-card-footer mt-auto">
+                <span class="read-more-btn">Baca <i class="bi bi-arrow-right"></i></span>
+                <span class="text-muted small"><i class="bi bi-eye"></i> 5.6k</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      
+      <!-- Pagination -->
+      <div class="d-flex justify-content-center mt-5 reveal-on-scroll">
+        <ul class="pagination pagination-sm" style="--bs-pagination-bg: #fff; --bs-pagination-border-color: rgba(15,23,42,0.1); --bs-pagination-color: #0f172a; --bs-pagination-hover-bg: rgba(14,165,233,0.1); --bs-pagination-hover-color: #0ea5e9; --bs-pagination-active-bg: #0ea5e9; --bs-pagination-active-border-color: #0ea5e9;">
+          <li class="page-item disabled"><a class="page-link" href="#">&laquo;</a></li>
+          <li class="page-item active"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">2</a></li>
+          <li class="page-item"><a class="page-link" href="#">3</a></li>
+          <li class="page-item"><a class="page-link" href="#">&raquo;</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="container mb-5 mt-4 reveal-on-scroll">
+      <div class="newsletter-section text-center text-dark shadow-lg">
+        <i class="bi bi-envelope-paper fs-1 text-primary mb-3 d-inline-block"></i>
+        <h2 class="fw-bold mb-3" style="color: #0f172a;">Dapatkan Update Terbaru</h2>
+        <p class="text-secondary mb-4 mx-auto" style="max-width: 500px;">Langganan newsletter kami untuk mendapatkan tips keamanan belanja preloved dan penawaran eksklusif langsung di kotak masuk Anda.</p>
+        <form class="d-flex flex-column flex-sm-row justify-content-center gap-2 max-w-md mx-auto" style="max-width: 500px;">
+          <input type="email" class="form-control bg-light border-secondary text-dark rounded-pill px-4" placeholder="Alamat email Anda" required>
+          <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold shadow-sm text-white">Berlangganan</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer mt-5 pt-5 pb-4 border-top border-secondary" style="background: rgba(15, 23, 42, 0.95);">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-lg-4">
+          <a href="../index.html" class="fs-4 fw-bold text-white text-decoration-none d-flex align-items-center gap-2 mb-3">
+            <i class="bi bi-shield-check text-info"></i> Scamora
+          </a>
+          <p class="text-white-50 small pe-lg-4">Marketplace fashion preloved pertama dengan AI Trust Analysis. Belanja aman, tanpa khawatir scam.</p>
+        </div>
+        <div class="col-6 col-lg-2 offset-lg-2">
+          <h6 class="text-white mb-3">Navigasi</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 small">
+            <li><a href="../index.html" class="text-white-50 text-decoration-none">Beranda</a></li>
+            <li><a href="products.html" class="text-white-50 text-decoration-none">Produk</a></li>
+            <li><a href="about.html" class="text-white-50 text-decoration-none">Tentang Kami</a></li>
+            <li><a href="blog.html" class="text-info text-decoration-none">Blog</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="text-white mb-3">Bantuan</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 small">
+            <li><a href="#" class="text-white-50 text-decoration-none">Pusat Bantuan</a></li>
+            <li><a href="#" class="text-white-50 text-decoration-none">Kebijakan Privasi</a></li>
+            <li><a href="#" class="text-white-50 text-decoration-none">Syarat Ketentuan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-top border-secondary pt-3 mt-4 d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <p class="text-white-50 small mb-0">© 2026 Scamora. Hak Cipta Dilindungi.</p>
+        <div class="d-flex gap-3 mt-3 mt-md-0">
+          <a href="#" class="text-white-50"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-white-50"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="text-white-50"><i class="bi bi-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="../main.js"></script>
+  <script>
+    // Intersection Observer for scroll animations
+    document.addEventListener("DOMContentLoaded", () => {
+      // Remove loading class after a brief delay
+      setTimeout(() => {
+        document.body.classList.remove('loading');
+        document.body.classList.add('entering');
+        
+        const loader = document.getElementById('pageLoader');
+        if(loader) loader.classList.remove('visible');
+      }, 500);
+
+      // Scroll Reveal Animation
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Header scroll effect
+      const header = document.querySelector('.site-header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
